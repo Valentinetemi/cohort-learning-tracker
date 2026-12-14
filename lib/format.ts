@@ -38,3 +38,7 @@ export function cleanUrl(value: FormDataEntryValue | null): string | null | "inv
     return "invalid";
   }
 }
+
+export function isFuture(iso: string | null | undefined): iso is string {
+  return Boolean(iso) && new Date(iso!).getTime() > Date.now();
+}

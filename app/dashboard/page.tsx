@@ -2,7 +2,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { ProgressBar } from "@/components/ProgressBar";
 import { requireProfile } from "@/lib/auth";
 import { STAGES } from "@/lib/constants";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, isFuture } from "@/lib/format";
 import { computeProgress } from "@/lib/progress";
 import type { Announcement, AppSettings, Course, Progress, Submission } from "@/lib/types";
 import { CourseCard } from "./CourseCard";
@@ -28,10 +28,7 @@ export default async function DashboardPage() {
   const byCourse = new Map(progress.map((p) => [p.course_id, p]));
   const stats = computeProgress(courses, progress);
 
-  const nextCheckin =
-    settings?.next_checkin_at && new Date(settings.next_checkin_at).getTime() > Date.now()
-      ? settings.next_checkin_at
-      : null;
+  const nextCheckin = isFuture(settings?.next_checkin_at) ? settings!.next_checkin_at : null;
 
   return (
     <>
