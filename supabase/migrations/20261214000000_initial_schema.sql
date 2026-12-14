@@ -206,3 +206,15 @@ create policy "app_settings: read" on public.app_settings
   for select to authenticated using (true);
 create policy "app_settings: admin update" on public.app_settings
   for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+-- ---------------------------------------------------------------------------
+-- Privileges
+-- Explicit grants so the Data API works even on projects where new tables are
+-- not exposed by default. RLS above still decides which rows each user sees.
+-- Signed-out visitors (anon) get nothing.
+-- ---------------------------------------------------------------------------
+revoke all on all tables in schema public from anon;
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on function public.is_admin() to authenticated;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
