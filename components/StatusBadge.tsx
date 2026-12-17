@@ -5,6 +5,7 @@ const STYLES: Record<ProgressStatus, string> = {
   not_started: "bg-slate-100 text-slate-600",
   in_progress: "bg-amber-100 text-amber-800",
   completed: "bg-emerald-100 text-emerald-800",
+  skipped: "bg-sky-100 text-sky-800",
 };
 
 export function StatusBadge({ status }: { status: ProgressStatus }) {

@@ -45,7 +45,7 @@ export default async function DashboardPage() {
             </div>
             <ProgressBar percent={stats.percent} />
             <p className="mt-1.5 text-xs text-slate-500">
-              {stats.requiredDone} of {stats.requiredTotal} required items completed
+              {stats.requiredDone} of {stats.requiredTotal} required items done (completed or skipped)
               {stats.optionalTotal > 0 && ` · ${stats.optionalDone} of ${stats.optionalTotal} optional`}
             </p>
           </div>

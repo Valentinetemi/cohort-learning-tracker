@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { NOTE_MAX_LENGTH, STATUS_OPTIONS } from "@/lib/constants";
+import { NOTE_MAX_LENGTH, STATUS_OPTIONS, UNSKIPPABLE_STAGES } from "@/lib/constants";
 import { cleanUrl } from "@/lib/format";
 import type { ActionState, ProgressStatus } from "@/lib/types";
 
@@ -18,6 +18,13 @@ export async function saveStatus(courseId: string, status: ProgressStatus): Prom
   if (!STATUS_OPTIONS.some((s) => s.id === status)) return { ok: false, message: "Invalid status." };
   const { supabase, userId } = await currentUserId();
   if (!userId) return { ok: false, message: "You are signed out. Please log in again." };
+
+  if (status === "skipped") {
+    const { data: course } = await supabase.from("courses").select("stage").eq("id", courseId).single();
+    if (course && UNSKIPPABLE_STAGES.includes(course.stage)) {
+      return { ok: false, message: "The final project can't be skipped." };
+    }
+  }
 
   const { error } = await supabase
     .from("progress")

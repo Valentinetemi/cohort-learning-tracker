@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { NOTE_MAX_LENGTH, STATUS_OPTIONS } from "@/lib/constants";
+import { NOTE_MAX_LENGTH, STATUS_OPTIONS, UNSKIPPABLE_STAGES } from "@/lib/constants";
 import type { Course, ProgressStatus } from "@/lib/types";
 import { saveNote, saveStatus } from "./actions";
 
@@ -9,6 +9,7 @@ const ACTIVE: Record<ProgressStatus, string> = {
   not_started: "bg-white text-slate-800 shadow-sm ring-1 ring-slate-300",
   in_progress: "bg-amber-500 text-white shadow-sm",
   completed: "bg-emerald-600 text-white shadow-sm",
+  skipped: "bg-sky-600 text-white shadow-sm",
 };
 
 export function CourseCard({
@@ -25,6 +26,9 @@ export function CourseCard({
   const [savedNote, setSavedNote] = useState(initialNote);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
+  const options = UNSKIPPABLE_STAGES.includes(course.stage)
+    ? STATUS_OPTIONS.filter((o) => o.id !== "skipped")
+    : STATUS_OPTIONS;
 
   function changeStatus(next: ProgressStatus) {
     if (next === status) return;
@@ -79,8 +83,12 @@ export function CourseCard({
 
       <fieldset className="mt-4" disabled={pending}>
         <legend className="sr-only">Status</legend>
-        <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
-          {STATUS_OPTIONS.map((opt) => (
+        <div
+          className={`grid gap-1 rounded-lg bg-slate-100 p-1 ${
+            options.length === 4 ? "grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4" : "grid-cols-3"
+          }`}
+        >
+          {options.map((opt) => (
             <button
               key={opt.id}
               type="button"

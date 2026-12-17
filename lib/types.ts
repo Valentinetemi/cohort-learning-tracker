@@ -1,6 +1,6 @@
 export type Role = "student" | "admin";
-export type ProgressStatus = "not_started" | "in_progress" | "completed";
-export type Stage = "database" | "backend" | "ai_application" | "final_project";
+export type ProgressStatus = "not_started" | "in_progress" | "completed" | "skipped";
+export type Stage = "frontend" | "database" | "backend" | "ai_application" | "final_project";
 
 export type Profile = {
   id: string;
