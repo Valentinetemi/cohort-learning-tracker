@@ -14,9 +14,10 @@ Security) and **Tailwind CSS**. Deploys to **Vercel**. Designed to work well on 
 **Students**
 
 - Sign up / log in with email + password, full name and matric number
-- Dashboard of the learning path grouped into stages: Database, Backend, AI Application, Final Project
+- Dashboard of the learning path grouped into stages: Frontend, Database, Backend, AI Application, Final Project
 - Each item shows title, description, provider, estimated time and a link that opens in a new tab
-- Mark each item as **Not started / In progress / Completed**
+- Mark each item as **Not started / In progress / Completed / Skipped**. Items can be done in any order;
+  "Skipped" is for things a student already knows (every stage except the final project)
 - Short note per item (what they learned, or where they're stuck)
 - Submit the final project's GitHub repo URL and live demo URL
 - Overall progress bar (counts required items; optional items are shown separately)
@@ -181,7 +182,7 @@ Every push to `main` redeploys automatically.
 
 ### How progress is calculated
 
-Overall progress = completed **required** items ÷ total required items. Optional items never
+Overall progress = **required** items that are completed or skipped ÷ total required items. Optional items never
 lower a student's percentage. They're counted separately ("1 of 2 optional").
 
 ---
@@ -190,10 +191,11 @@ lower a student's percentage. They're counted separately ("1 of 2 optional").
 
 | Stage          | Item                                                         | Notes                         |
 | -------------- | ------------------------------------------------------------ | ----------------------------- |
+| Frontend       | [Next.js Learn course](https://nextjs.org/learn)             | Vercel, free; refresher, skippable |
 | Database       | [CS50's Introduction to Databases with SQL](https://cs50.harvard.edu/sql) | Harvard, free                 |
 | Backend        | [FastAPI official tutorial](https://fastapi.tiangolo.com/tutorial/) | Free                          |
 | Backend        | CS50's Web Programming with Python and JavaScript            | Optional alternative; URL left empty to fill in from Admin → Courses |
 | AI Application | [Build Real-World Applications with AI](https://www.coursera.org/learn/build-real-world-applications-with-ai) | Coursera, optional            |
 | Final Project  | Build a small AI-powered app with its own database, backend API and frontend | Required; submit repo + demo links |
 
-The whole path is planned for about **6 weeks**: Database in weeks 1–2, Backend in weeks 3–4, and the final project in weeks 5–6 (the optional AI course runs alongside it in week 5). Edit times and descriptions in **Admin → Courses**.
+The whole path is planned for about **6 weeks**: a quick Frontend refresher in the first days of week 1, Database in weeks 1–2, Backend in weeks 3–4, and the final project in weeks 5–6 (the optional AI course runs alongside it in week 5). Edit times and descriptions in **Admin → Courses**.
