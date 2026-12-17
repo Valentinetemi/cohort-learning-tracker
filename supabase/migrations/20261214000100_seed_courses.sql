@@ -7,18 +7,18 @@ insert into public.courses (stage, position, title, description, provider, estim
 (
   'database', 1,
   'CS50''s Introduction to Databases with SQL',
-  'Focus on querying, relating and designing tables.',
+  'Focus on querying, relating and designing tables. Lectures 0–4 (Querying, Relating, Designing, Writing, Viewing) and their problem sets are enough for this path.',
   'Harvard (free)',
-  '~7 weeks',
+  'Weeks 1–2 · ~8–10 hrs/week',
   'https://cs50.harvard.edu/sql',
   false
 ),
 (
   'backend', 1,
   'FastAPI official tutorial',
-  'Build an API, connect it to a database.',
+  'Build an API, connect it to a database. Work through the Tutorial - User Guide up to and including "SQL (Relational) Databases".',
   'FastAPI (free)',
-  '~2–3 weeks',
+  'Weeks 3–4 · ~8 hrs/week',
   'https://fastapi.tiangolo.com/tutorial/',
   false
 ),
@@ -27,7 +27,7 @@ insert into public.courses (stage, position, title, description, provider, estim
   'Optional alternative: CS50''s Web Programming with Python and JavaScript',
   'Backend and database lectures.',
   'Harvard (free)',
-  '~3–4 weeks',
+  'Weeks 3–4 (instead of FastAPI)',
   null,
   true
 ),
@@ -36,7 +36,7 @@ insert into public.courses (stage, position, title, description, provider, estim
   'Build Real-World Applications with AI',
   'Learn how to design and build practical applications powered by AI.',
   'Coursera',
-  '~2–3 weeks',
+  'Week 5 · alongside your project',
   'https://www.coursera.org/learn/build-real-world-applications-with-ai',
   true
 ),
@@ -45,7 +45,7 @@ insert into public.courses (stage, position, title, description, provider, estim
   'Final project: build a small AI-powered application',
   'Build a small AI-powered application with its own database, backend API and frontend. Publish it on GitHub with a README and deploy it live. Requirement: you must be able to explain every file in your repo in your own words.',
   'Self-directed',
-  '~3–4 weeks',
+  'Weeks 5–6',
   null,
   false
 );

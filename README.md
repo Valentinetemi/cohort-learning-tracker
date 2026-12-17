@@ -196,4 +196,4 @@ lower a student's percentage. They're counted separately ("1 of 2 optional").
 | AI Application | [Build Real-World Applications with AI](https://www.coursera.org/learn/build-real-world-applications-with-ai) | Coursera, optional            |
 | Final Project  | Build a small AI-powered app with its own database, backend API and frontend | Required; submit repo + demo links |
 
-Estimated times in the seed are rough guides. Edit them in **Admin → Courses**.
+The whole path is planned for about **6 weeks**: Database in weeks 1–2, Backend in weeks 3–4, and the final project in weeks 5–6 (the optional AI course runs alongside it in week 5). Edit times and descriptions in **Admin → Courses**.
