@@ -9,14 +9,26 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
-  const supabase = await createClient();
-  let ok = false;
-
-  if (code) {
-    ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
-  } else if (tokenHash && type) {
-    ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
+  // Supabase sends ?error=… when the link itself was expired or already used.
+  if (searchParams.get("error")) {
+    return NextResponse.redirect(`${origin}/login?error=auth`);
   }
 
-  return NextResponse.redirect(`${origin}${ok ? "/dashboard" : "/login?error=auth"}`);
+  const supabase = await createClient();
+
+  if (tokenHash && type) {
+    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    return NextResponse.redirect(`${origin}${error ? "/login?error=auth" : "/dashboard"}`);
+  }
+
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(`${origin}/dashboard`);
+    // Supabase only issues a code after verifying the email, so the account is
+    // confirmed. The exchange fails when the link opens in a different browser
+    // (or an email app's built-in browser) from the one used to sign up.
+    return NextResponse.redirect(`${origin}/login?notice=confirmed`);
+  }
+
+  return NextResponse.redirect(`${origin}/login?error=auth`);
 }

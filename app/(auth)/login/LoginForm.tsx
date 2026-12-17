@@ -4,12 +4,10 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { login } from "../actions";
 import { FormMessage } from "@/components/FormMessage";
+import type { ActionState } from "@/lib/types";
 
-export function LoginForm({ initialError }: { initialError?: string }) {
-  const [state, action, pending] = useActionState(
-    login,
-    initialError ? { ok: false, message: initialError } : null,
-  );
+export function LoginForm({ initialState }: { initialState: ActionState }) {
+  const [state, action, pending] = useActionState(login, initialState);
 
   return (
     <form action={action} className="card space-y-4 p-5">
